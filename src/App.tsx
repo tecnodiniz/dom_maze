@@ -1,36 +1,54 @@
 import { useEffect, useState } from "react";
-import Card from "./components/card";
-import Title from "./components/title";
 
 import "./App.css";
 import { useQuestions } from "./hooks/useQuestions";
-import { selectLayer } from "./utils";
+import { getLayer } from "./utils";
+import { QuestionPanel } from "./components/QuestionPanel";
+
+import logo from "@/assets/img/logo3.jpg";
+
+function Title() {
+  return (
+    <div className="title">
+      <div className="logo">
+        <img src={logo} alt="Divina Ordem Mística" />
+      </div>
+      <div>
+        <h2>DIVINA ORDEM MíSTICA</h2>
+        <p>A grande sabedoria é entender o planejado no etéreo</p>
+      </div>
+    </div>
+  );
+}
 
 function App() {
-  const { questions } = useQuestions();
+  const { data } = useQuestions();
+
   const [currLayer, setCurrLayer] = useState(0);
-  const [layer, setLayer] = useState(questions.layer_s_1);
+  const [layer, setLayer] = useState(data["layer_s_1"]);
   const [key, setKey] = useState(0);
 
-  const receiveKey = (k: any, l: any) => {
+  const handleChangeKey = (k: number, l: number) => {
     setCurrLayer(l);
     setKey(k);
   };
 
   useEffect(() => {
-    setLayer(selectLayer(currLayer, questions));
+    setLayer(data[getLayer(currLayer)]);
   }, [currLayer]);
 
   useEffect(() => {
-    console.log("camada", currLayer);
-    console.log("camada", key);
-  }, [key, layer]);
-
+    console.log(layer);
+  }, [layer]);
   return (
     <>
       <div className="App">
         <Title />
-        <Card layer={layer} index={key} sendKey={receiveKey} />
+        <QuestionPanel
+          layer={layer ?? []}
+          index={key}
+          changeKey={handleChangeKey}
+        />
       </div>
     </>
   );
