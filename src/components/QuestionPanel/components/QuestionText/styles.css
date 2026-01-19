@@ -1,0 +1,20 @@
+.questionText {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  padding: 1.75rem;
+  letter-spacing: 2px;
+  word-spacing: 2px;
+  color: orange;
+  font-weight: normal;
+  text-decoration: none;
+  font-style: normal;
+  font-variant: normal;
+  text-transform: none;
+  text-align: justify;
+}
+
+@media screen and (min-width: 980px) {
+  .questionText {
+    font-size: 1.75rem;
+  }
+}

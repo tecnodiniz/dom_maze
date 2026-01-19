@@ -1,0 +1,35 @@
+.title {
+  padding-top: 20px;
+}
+
+.title p {
+  color: grey;
+  font-family: Georgia, serif;
+  font-size: 0.8rem;
+  margin-top: 0;
+}
+
+@media only screen and (min-width: 980px) {
+  .title {
+    padding-top: 1.75rem;
+  }
+  .title h2 {
+    font-size: 2rem;
+  }
+}
+
+.title h2 {
+  -webkit-font-feature-settings: normal;
+  font-feature-settings: normal;
+  color: grey;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 0;
+  text-decoration: none;
+  text-transform: none;
+  word-spacing: 2px;
+}

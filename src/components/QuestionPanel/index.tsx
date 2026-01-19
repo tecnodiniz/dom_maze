@@ -1,5 +1,8 @@
 import type { Opt, Question } from "@/data/types";
-import { Card } from "../card";
+
+import "./styles.css";
+import { QuestionText } from "./components/QuestionText";
+import { Button } from "./components/QuestionButton";
 
 interface QuestionPanelProps {
   index: number;
@@ -15,14 +18,14 @@ const ButtonOptions = ({
   setKeyLayer: (key: number, layer: number) => void;
 }) => {
   return (
-    <>
+    <div style={{ width: "100%" }}>
       {options &&
         options.map((btn, i) => (
-          <button key={i} onClick={() => setKeyLayer(btn.key, btn.layer_key)}>
+          <Button key={i} onClick={() => setKeyLayer(btn.key, btn.layer_key)}>
             {btn.answer}
-          </button>
+          </Button>
         ))}
-    </>
+    </div>
   );
 };
 
@@ -33,7 +36,7 @@ export const QuestionPanel = ({
 }: QuestionPanelProps) => {
   return (
     <>
-      <Card text={layer[index]?.q ?? ""} />
+      <QuestionText text={layer[index]?.q ?? ""} />
       <ButtonOptions options={layer[index]?.opts} setKeyLayer={changeKey} />
     </>
   );

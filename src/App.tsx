@@ -1,25 +1,11 @@
 import { useEffect, useState } from "react";
 
-import "./App.css";
 import { useQuestions } from "./hooks/useQuestions";
 import { getLayer } from "./utils";
 import { QuestionPanel } from "./components/QuestionPanel";
 
-import logo from "@/assets/img/logo3.jpg";
-
-function Title() {
-  return (
-    <div className="title">
-      <div className="logo">
-        <img src={logo} alt="Divina Ordem Mística" />
-      </div>
-      <div>
-        <h2>DIVINA ORDEM MíSTICA</h2>
-        <p>A grande sabedoria é entender o planejado no etéreo</p>
-      </div>
-    </div>
-  );
-}
+import { BaseContainer } from "./components/BaseContainer";
+import "./global.css";
 
 function App() {
   const { data } = useQuestions();
@@ -38,19 +24,19 @@ function App() {
   }, [currLayer]);
 
   useEffect(() => {
-    console.log(layer);
+    if (!layer) {
+      setLayer(data[getLayer(666)]);
+    }
   }, [layer]);
+
   return (
-    <>
-      <div className="App">
-        <Title />
-        <QuestionPanel
-          layer={layer ?? []}
-          index={key}
-          changeKey={handleChangeKey}
-        />
-      </div>
-    </>
+    <BaseContainer>
+      <QuestionPanel
+        layer={layer ?? []}
+        index={key}
+        changeKey={handleChangeKey}
+      />
+    </BaseContainer>
   );
 }
 
