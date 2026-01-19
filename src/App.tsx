@@ -6,12 +6,14 @@ import { QuestionPanel } from "./components/QuestionPanel";
 
 import { BaseContainer } from "./components/BaseContainer";
 import "./global.css";
+import { useStorage } from "./hooks/useStorage";
 
 function App() {
   const { data } = useQuestions();
+  const { storage, setStorage } = useStorage();
+  const [currLayer, setCurrLayer] = useState(storage);
 
-  const [currLayer, setCurrLayer] = useState(0);
-  const [layer, setLayer] = useState(data["layer_s_1"]);
+  const [layer, setLayer] = useState(data["layer_0"]);
   const [key, setKey] = useState(0);
 
   const handleChangeKey = (k: number, l: number) => {
@@ -21,6 +23,7 @@ function App() {
 
   useEffect(() => {
     setLayer(data[getLayer(currLayer)]);
+    setStorage(currLayer);
   }, [currLayer]);
 
   useEffect(() => {
